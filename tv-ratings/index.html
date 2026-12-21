@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Episode Ratings</title>
+  <meta name="description" content="Search TV shows and compare IMDb episode ratings and season averages in a color-coded grid.">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="preconnect" href="https://images.metahub.space">
+  <link rel="stylesheet" href="ratings.css">
+  <script type="module" src="ratings.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="./">
+        <svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3 7 6 7-6M10 32v2m18-2v2"/>
+          <rect x="2" y="9" width="34" height="23" rx="6" fill="#ffcb32"/>
+          <path d="M12 21v4m7-10v10m7-7v7" stroke-width="3.5"/>
+        </svg>
+        Episode Ratings
+      </a>
+      <div class="search" role="search">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="7.5"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+        <input id="query" role="combobox" aria-autocomplete="list" aria-controls="results"
+               aria-expanded="false" aria-label="Search TV shows" type="search"
+               placeholder="Search TV shows" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="suggestions" hidden>
+          <div id="search-status" role="status"></div>
+          <ul id="results" role="listbox" aria-label="TV shows"></ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>Turn on JavaScript to search shows and view episode ratings.</noscript>
+    <div id="notice" role="status">
+      <span id="message"></span>
+      <button id="retry" hidden>Try again</button>
+    </div>
+    <div id="show" hidden>
+      <div class="summary">
+        <div id="art"></div>
+        <div class="details">
+          <h1 id="title" aria-live="polite"></h1>
+          <p class="metadata"><span id="years" hidden></span><span id="seasons"></span><span id="episodes"></span></p>
+          <a id="imdb" target="_blank" rel="noopener">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#f6b807">
+              <path d="M10.8 2.7a1.35 1.35 0 0 1 2.4 0l2.6 5.2 5.8.9a1.35 1.35 0 0 1 .75 2.3l-4.2 4.1 1 5.8a1.35 1.35 0 0 1-1.95 1.4L12 19.65 6.8 22.4A1.35 1.35 0 0 1 4.85 21l1-5.8-4.2-4.1a1.35 1.35 0 0 1 .75-2.3l5.8-.9z"/>
+            </svg>
+            <strong id="score"></strong><span>/10</span>
+            <b>IMDb</b>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 13 13 3M4 3h9v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <section aria-labelledby="heading">
+        <h2 id="heading">Ratings by episode</h2>
+        <div class="chart" role="region" aria-label="Episode ratings" tabindex="0">
+          <table aria-labelledby="title heading">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>
