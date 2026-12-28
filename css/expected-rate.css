@@ -1,0 +1,114 @@
+#drop-graph {
+  border: 1px solid #cbd7dc;
+  border-radius: 8px;
+  color: #223c49;
+  font: 15px/1.5 'Open Sans', Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#drop-graph .drop-controls, #drop-graph .drop-legend, #drop-graph figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 16px;
+}
+
+#drop-graph label { margin: 0; }
+
+#drop-graph button {
+  min-height: 40px;
+  border: 1px solid #9bb1bd;
+  border-radius: 5px;
+  background: white;
+  padding: 5px 10px;
+  font-size: 16px;
+}
+
+#drop-graph #drop-slider {
+  flex: 1 1 120px;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  accent-color: #08798d;
+  cursor: pointer;
+}
+
+#drop-percent {
+  width: 6ch;
+  flex: none;
+  text-align: right;
+  font-weight: 600;
+  color: #006b7c;
+}
+
+#drop-graph .drop-legend {
+  border-top: 1px solid #e1e8ec;
+  font-size: 14px;
+}
+
+#drop-graph .drop-legend i {
+  font: italic 17px Georgia, serif;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+#drop-graph .drop-expected { --series: #c13c38; }
+#drop-graph .drop-exact { --series: #2464ba; }
+#drop-graph .drop-poisson { --series: #12804c; }
+
+#drop-graph .drop-legend span::before {
+  display: inline-block;
+  content: "";
+  width: 22px;
+  margin-right: 7px;
+  vertical-align: middle;
+  border-top: 3px solid var(--series);
+}
+
+#drop-graph .drop-legend .drop-poisson::before { border-top-style: dashed; }
+
+#drop-graph svg {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 52vw, 380px);
+  color: #455f6d;
+  font-size: 13px;
+  fill: currentColor;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#drop-graph svg:active { cursor: grabbing; }
+#drop-graph svg:focus:not(:focus-visible) { outline: none; }
+#drop-graph svg:not(:active) :is(path, #drop-mean, #drop-mean-point) { cursor: crosshair; }
+#drop-graph path { fill: none; stroke: var(--series); stroke-width: 2.6; }
+#drop-mean { stroke: var(--series); stroke-width: 1.6; }
+#drop-graph circle { fill: var(--series); stroke: white; stroke-width: 1.5; }
+#drop-label { fill: #ad3330; stroke: white; stroke-width: 4px; paint-order: stroke; font-weight: 600; }
+#drop-selection circle { pointer-events: visiblePainted; }
+#drop-selection rect { fill: #193646; }
+#drop-selection text { fill: white; font-weight: 600; }
+
+#drop-graph figcaption {
+  border-top: 1px solid #e1e8ec;
+  color: #455f6d;
+  font-size: 14px;
+}
+
+#drop-graph button { min-width: 40px; font-weight: 600; }
+#drop-graph button:hover { background: #eef6f8; }
+#drop-graph :focus-visible { outline: 2px solid #08798d; outline-offset: -2px; }
+
+@media (max-width: 700px) {
+  #drop-graph .drop-legend { align-items: stretch; flex-direction: column; gap: 4px; }
+  #drop-graph .drop-legend i { float: right; }
+}
+
+@media (max-width: 580px) {
+  #drop-graph .drop-controls { display: grid; grid-template-columns: 1fr auto; }
+  #drop-graph label { grid-column: 1 / -1; }
+  #drop-graph figcaption { justify-content: center; }
+}
