@@ -2,7 +2,7 @@
 layout: post
 title: "You're Prompting Wrong, Part 4"
 subtitle: "Why your agents review is meaningless"
-date: 2026-12-30  09:36:00
+date: 2026-12-30  06:36:00
 author: "Krystian Wojcicki"
 header-img: "img/posts/jekyll-bg.jpg"
 comments: true
